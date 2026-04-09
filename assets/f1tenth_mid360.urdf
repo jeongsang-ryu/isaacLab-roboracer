@@ -1,0 +1,265 @@
+<?xml version="1.0" ?>
+<!--
+  1/10 Scale Ackermann Vehicle (saye) with Mid360 LiDAR mount
+  Dimensions extracted from saye_mid360 Gazebo SDF model.
+
+  Kinematic structure:
+    base_link
+    ├── front_left_steering_link  (revolute, z-axis)
+    │   └── front_left_wheel_link (continuous, y-axis)
+    ├── front_right_steering_link (revolute, z-axis)
+    │   └── front_right_wheel_link (continuous, y-axis)
+    ├── rear_left_wheel_link      (continuous, y-axis)
+    ├── rear_right_wheel_link     (continuous, y-axis)
+    ├── lidar_link                (fixed)
+    └── camera_link               (fixed)
+
+  Vehicle specs:
+    wheelbase:     0.2255 m
+    track width:   0.200 m (wheel separation)
+    wheel radius:  0.0365 m
+    wheel width:   0.03 m
+    steering limit: ±0.6 rad (~34 deg)
+    mass (body):   3.0 kg
+    mass (wheel):  0.05 kg each
+-->
+<robot name="f1tenth_mid360">
+
+  <!-- ==================== BASE LINK ==================== -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.06" rpy="0 0 0"/>
+      <mass value="3.0"/>
+      <inertia ixx="0.0054" ixy="0" ixz="0"
+               iyy="0.0252" iyz="0" izz="0.0252"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.06" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.3 0.18 0.12"/>
+      </geometry>
+      <material name="dark_gray">
+        <color rgba="0.3 0.3 0.3 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.06" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.3 0.09 0.12"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== FRONT LEFT STEERING ==================== -->
+  <link name="front_left_steering_link">
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="0.0000018" ixy="0" ixz="0"
+               iyy="0.0000018" iyz="0" izz="0.0000018"/>
+    </inertial>
+  </link>
+
+  <joint name="front_left_steering_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_left_steering_link"/>
+    <origin xyz="0.112 0.10 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.6" upper="0.6" effort="25" velocity="1.0"/>
+  </joint>
+
+  <!-- FRONT LEFT WHEEL -->
+  <link name="front_left_wheel_link">
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.00003331" ixy="0" ixz="0"
+               iyy="0.0000204" iyz="0" izz="0.0000204"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0365" length="0.03"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0365" length="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="front_left_steering_link"/>
+    <child link="front_left_wheel_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ==================== FRONT RIGHT STEERING ==================== -->
+  <link name="front_right_steering_link">
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="0.0000018" ixy="0" ixz="0"
+               iyy="0.0000018" iyz="0" izz="0.0000018"/>
+    </inertial>
+  </link>
+
+  <joint name="front_right_steering_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_right_steering_link"/>
+    <origin xyz="0.112 -0.10 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.6" upper="0.6" effort="25" velocity="1.0"/>
+  </joint>
+
+  <!-- FRONT RIGHT WHEEL -->
+  <link name="front_right_wheel_link">
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.00003331" ixy="0" ixz="0"
+               iyy="0.0000204" iyz="0" izz="0.0000204"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0365" length="0.03"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0365" length="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="front_right_steering_link"/>
+    <child link="front_right_wheel_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ==================== REAR LEFT WHEEL ==================== -->
+  <link name="rear_left_wheel_link">
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.00003331" ixy="0" ixz="0"
+               iyy="0.0000204" iyz="0" izz="0.0000204"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0365" length="0.03"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0365" length="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_left_wheel_link"/>
+    <origin xyz="-0.1135 0.10 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ==================== REAR RIGHT WHEEL ==================== -->
+  <link name="rear_right_wheel_link">
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.00003331" ixy="0" ixz="0"
+               iyy="0.0000204" iyz="0" izz="0.0000204"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0365" length="0.03"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0365" length="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_right_wheel_link"/>
+    <origin xyz="-0.1135 -0.10 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ==================== LIDAR (Mid360) MOUNT ==================== -->
+  <link name="lidar_link">
+    <inertial>
+      <mass value="0.265"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0"
+               iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.038" length="0.063"/>
+      </geometry>
+      <material name="lidar_gray">
+        <color rgba="0.6 0.6 0.6 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.038" length="0.063"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.05 0 0.2" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ==================== FRONT CAMERA MOUNT ==================== -->
+  <link name="camera_link">
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0"
+               iyy="0.00001" iyz="0" izz="0.00001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.025 0.06 0.025"/>
+      </geometry>
+      <material name="camera_blue">
+        <color rgba="0.1 0.2 0.8 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.025 0.06 0.025"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.122 0 0.257" rpy="0 0 0"/>
+  </joint>
+
+</robot>
